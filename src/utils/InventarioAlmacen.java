@@ -1,5 +1,5 @@
 package utils;
-public class Inventario {
+public class InventarioAlmacen {
 
     public static final int LIMITE_MESES_ANTIGUEDAD = 12;
     public static final double PORCENTAJE_DESCUENTO_ANTIGUEDAD = 0.15;
@@ -10,12 +10,10 @@ public class Inventario {
     public static final double PORCENTAJE_AJUSTE_PREMIUM = 0.20;
     public static final double PORCENTAJE_AJUSTE_BASICA = 0.05;
 
-    public double calcularTotalInventario(int numeroProductos, double precioUnitario,
-                                          int mesesCatalogo, int diasDesdeUltimaVenta, int stockActual, String tipoCategoria) {
+    public double calcularTotalInventario(int numeroProductos, double precioUnitario, int mesesCatalogo, int diasDesdeUltimaVenta, int stockActual, String tipoCategoria) {
 // Cálculo del valor base del inventario
         double valorBase = numeroProductos * precioUnitario;
-// Descuento por antigüedad (si lleva más de 12 meses
-// en catálogo)
+// Descuento por antigüedad (si lleva más de 12 meses en catálogo)
         double descuentoAntiguedad = calcularDescuentoAntiguedad(mesesCatalogo, valorBase);
 // Penalización por baja rotación (más de 60 días sin vender)
         double penalizacionRotacion = calcularPenalizacionRotacion(diasDesdeUltimaVenta, valorBase);
@@ -27,7 +25,7 @@ public class Inventario {
         return valorBase - descuentoAntiguedad - penalizacionRotacion + bonificacionStock + ajusteCategoria;
     }
 
-    private static double calcularAjusteCategoria(String tipoCategoria, double valorBase) {
+    public static double calcularAjusteCategoria(String tipoCategoria, double valorBase) {
         double ajusteCategoria = 0;
         if (tipoCategoria.equals("premium")) {
             ajusteCategoria = valorBase * PORCENTAJE_AJUSTE_PREMIUM;
